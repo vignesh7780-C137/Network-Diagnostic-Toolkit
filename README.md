@@ -1,13 +1,13 @@
 # Network Diagnostic Toolkit
 
-A Python command-line utility for performing basic network diagnostics against a hostname. The project brings together common troubleshooting tasks involving DNS, ICMP reachability, TCP connectivity, and TLS.
+A Python command-line utility for performing basic network diagnostics against a hostname. It brings together common troubleshooting tasks involving DNS, ICMP reachability, TCP connectivity, and TLS.
 
 ## Features
 
 - **DNS resolution:** Resolve a hostname to an IPv4 address.
 - **DNS record lookup:** Query A, AAAA, MX, NS, and CNAME records using `dnspython`.
 - **Reachability and latency:** Run four ping requests and report packet counts, packet loss, and latency statistics when available.
-- **TCP connectivity checks:** Test a small, predefined set of common TCP ports (21, 22, 25, 80, and 443).
+- **TCP connectivity checks:** Test a predefined set of common TCP ports (21, 22, 25, 80, and 443).
 - **TLS inspection:** Establish an HTTPS connection, report the negotiated TLS version, and display the peer certificate's expiration date.
 - **Basic input handling:** Reject an empty hostname and stop if hostname resolution fails.
 
@@ -24,10 +24,7 @@ A Python command-line utility for performing basic network diagnostics against a
 Network-Diagnostic-Toolkit/
 ├── network_tool.py
 ├── requirements.txt
-├── README.md
-└── screenshots/
-    ├── diagnostic-overview.png
-    └── dns-tls-results.png
+└── README.md
 ```
 
 ## Requirements
@@ -45,7 +42,7 @@ git clone https://github.com/vignesh7780-C137/Network-Diagnostic-Toolkit.git
 cd Network-Diagnostic-Toolkit
 ```
 
-Install the Python dependency:
+Install the dependency:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -65,10 +62,6 @@ Enter hostname: example.com
 
 The tool runs the DNS, reachability, TCP, TLS, and DNS-record checks sequentially and prints the results in the terminal.
 
-## Screenshots
-
-Screenshots of a successful run are being added to the `screenshots/` directory.
-
 ## How the checks work
 
 | Check | What it demonstrates |
@@ -79,15 +72,9 @@ Screenshots of a successful run are being added to the `screenshots/` directory.
 | TCP ports | Attempts TCP connections to ports 21, 22, 25, 80, and 443. |
 | TLS | Opens a TLS connection to port 443 and reports the negotiated protocol and certificate expiry. |
 
-## Example output
+## Example results
 
-Output varies by hostname, DNS resolver, network conditions, firewall rules, and operating system. A successful run can include:
-
-- Successful hostname resolution
-- Ping response and latency statistics
-- TCP port states for the selected ports
-- Negotiated TLS version and certificate expiration
-- Returned DNS records
+A successful run can report hostname resolution, ping responses and latency statistics, TCP port states, the negotiated TLS version, certificate expiry, and returned DNS records. Exact values vary with the target, DNS resolver, network conditions, firewall rules, and operating system.
 
 ## Limitations
 
