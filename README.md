@@ -1,186 +1,121 @@
 # Network Diagnostic Toolkit
 
-A Python-based command-line network diagnostic tool that performs basic DNS, connectivity, TCP port, and SSL/TLS checks for a specified hostname.
+A Python command-line utility for performing basic network diagnostics against a hostname. The project brings together common troubleshooting tasks involving DNS, ICMP reachability, TCP connectivity, and TLS.
 
 ## Features
 
-* DNS hostname resolution
-* DNS record lookup
+- **DNS resolution:** Resolve a hostname to an IPv4 address.
+- **DNS record lookup:** Query A, AAAA, MX, NS, and CNAME records using `dnspython`.
+- **Reachability and latency:** Run four ping requests and report packet counts, packet loss, and latency statistics when available.
+- **TCP connectivity checks:** Test a small, predefined set of common TCP ports (21, 22, 25, 80, and 443).
+- **TLS inspection:** Establish an HTTPS connection, report the negotiated TLS version, and display the peer certificate's expiration date.
+- **Basic input handling:** Reject an empty hostname and stop if hostname resolution fails.
 
-  * A
-  * AAAA
-  * MX
-  * NS
-  * CNAME
-* Host reachability testing
-* Ping latency statistics
-* Packet loss calculation
-* TCP port checking
-* SSL/TLS connection testing
-* TLS version detection
-* SSL certificate expiration information
-* Input validation
-* Structured command-line output
+## Technologies and concepts
 
-## Technologies Used
+- Python 3
+- `socket`, `subprocess`, `ssl`, and `datetime` standard-library modules
+- `dnspython`
+- DNS, IPv4, ICMP/ping, TCP, and TLS
 
-* Python
-* Python `socket` module
-* Python `subprocess` module
-* Python `ssl` module
-* `dnspython`
-* TCP/IP networking concepts
-* DNS
-* ICMP/ping
-* TLS/SSL
-
-## Project Structure
+## Repository structure
 
 ```text
 Network-Diagnostic-Toolkit/
-│
 ├── network_tool.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── screenshots/
+    ├── diagnostic-overview.png
+    └── dns-tls-results.png
 ```
 
 ## Requirements
 
-* Python 3.x
-* Internet connection
-* `dnspython`
+- Python 3
+- An internet connection
+- Permission to perform connectivity checks against the target hostname
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
-```
-
-Navigate into the project directory:
-
-```bash
+git clone https://github.com/vignesh7780-C137/Network-Diagnostic-Toolkit.git
 cd Network-Diagnostic-Toolkit
 ```
 
-Install the required dependency:
+Install the Python dependency:
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-## Usage
+## Run
 
-Run the tool with:
-
-```bash
+```powershell
 python network_tool.py
 ```
 
-Enter a hostname when prompted:
+When prompted, enter a hostname you are authorized to test, for example:
 
 ```text
-Enter hostname: google.com
+Enter hostname: example.com
 ```
 
-The tool then performs the configured network diagnostics and displays the results in the terminal.
+The tool runs the DNS, reachability, TCP, TLS, and DNS-record checks sequentially and prints the results in the terminal.
 
-## Example
+## Screenshots
 
-```text
---- DNS RESOLUTION ---
-[✓] DNS Resolution Successful
-    Hostname  : google.com
-    IP Address: xxx.xxx.xxx.xxx
+Screenshots of a successful run are being added to the `screenshots/` directory.
 
---- CONNECTIVITY & LATENCY ---
-[✓] Host is reachable
+## How the checks work
 
-    Ping Statistics
-    Packets sent     : 4
-    Packets received : 4
-    Packet loss      : 0%
-    Average latency  : xx.xx ms
+| Check | What it demonstrates |
+|---|---|
+| DNS resolution | Converts a hostname to an IPv4 address using Python's socket API. |
+| DNS records | Retrieves selected DNS record types using `dnspython`. |
+| Connectivity | Uses the system ping command to test reachability and estimate packet loss and latency. |
+| TCP ports | Attempts TCP connections to ports 21, 22, 25, 80, and 443. |
+| TLS | Opens a TLS connection to port 443 and reports the negotiated protocol and certificate expiry. |
 
---- TCP PORT SCAN ---
-[✓] Port 80  OPEN
-[✓] Port 443 OPEN
+## Example output
 
---- SSL / TLS ---
-[✓] SSL Connection Successful
-    TLS Version: TLSv1.3
+Output varies by hostname, DNS resolver, network conditions, firewall rules, and operating system. A successful run can include:
 
---- DNS RECORDS ---
-    A Records:
-        xxx.xxx.xxx.xxx
-
-==========================================
-        DIAGNOSTIC COMPLETE
-==========================================
-```
-
-## Networking Concepts Demonstrated
-
-### DNS
-
-The tool resolves hostnames into IP addresses and retrieves common DNS record types.
-
-### Connectivity and Latency
-
-The tool uses ping to determine whether a host is reachable and calculates basic latency and packet-loss statistics.
-
-### TCP Ports
-
-The tool attempts TCP connections to selected common ports and reports whether they are open or closed/filtered.
-
-### SSL/TLS
-
-The tool establishes a secure connection to port 443 and retrieves information about the server's TLS connection and certificate.
-
-## Security Considerations
-
-This tool is intended for basic network diagnostics and educational purposes.
-
-Only scan systems and hosts that you own or have permission to test. Port scanning and network diagnostics against systems without authorization may violate organizational policies or applicable laws.
-
-User input is stripped and validated before processing.
+- Successful hostname resolution
+- Ping response and latency statistics
+- TCP port states for the selected ports
+- Negotiated TLS version and certificate expiration
+- Returned DNS records
 
 ## Limitations
 
-* Port results can vary depending on firewalls and network filtering.
-* Ping may be blocked by some hosts.
-* DNS results can vary depending on the resolver being used.
-* SSL certificate information depends on the availability of an HTTPS service.
-* The current version is a command-line application.
+- This is an educational command-line tool, not a full network scanner or monitoring platform.
+- The TCP check tests only five predefined ports. A failed connection is reported as **closed or filtered** because the tool cannot distinguish those cases reliably.
+- Ping may be blocked or deprioritized by the target network.
+- The latency parser is designed around common Windows/Linux ping output formats and may need adjustment for other systems or localized output.
+- DNS answers can differ by resolver, location, and time.
+- The program currently resolves an IPv4 address for its TCP checks; it does not implement a full IPv6 connectivity workflow.
+- The current implementation checks certificate expiration but does not provide a comprehensive certificate-chain report.
 
-## Future Improvements
+## Responsible use
 
-Possible future versions could include:
+Use this tool only on hosts and networks you own or have explicit permission to test. The TCP checks make connection attempts to the listed ports; do not use the tool to probe systems without authorization.
 
-* Flask REST API
-* HTML/CSS/JavaScript dashboard
-* JSON output
-* Configurable port ranges
-* More detailed SSL certificate information
-* Response-time history
-* Exportable diagnostic reports
+## Possible future enhancements
 
-## Learning Outcomes
+- Configurable host and port options
+- More robust cross-platform ping parsing
+- IPv6 connectivity checks
+- JSON output and exportable reports
+- Structured logging and clearer per-check error handling
+- Optional web dashboard or REST API
 
-This project provided practical experience with:
+## Learning outcomes
 
-* Python networking
-* DNS resolution
-* TCP sockets
-* Ping and latency measurement
-* SSL/TLS connections
-* Python package management
-* Virtual environments
-* Error handling
-* Command-line application design
-* GitHub project documentation
+This project provides hands-on practice with Python networking APIs, DNS lookups, subprocess execution, TCP sockets, TLS connections, dependency management, and documenting a small command-line application.
 
 ## License
 
-This project is intended for educational and portfolio purposes.
+No open-source license is currently specified. Contact the repository owner before reusing or redistributing this project.
